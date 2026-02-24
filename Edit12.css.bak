@@ -1,0 +1,337 @@
+{
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #0d5c46 0%, #1a8563 50%, #2ecc71 100%);
+    }
+    .card-gradient {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(240,255,245,0.9) 100%);
+    }
+    .nature-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(26, 133, 99, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(13, 92, 70, 0.05) 0%, transparent 30%);
+    }
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up {
+      animation: slideUp 0.5s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-bubble {
+      animation: bubbleIn 0.3s ease-out;
+    }
+    @keyframes bubbleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2ecc71;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #0d5c46, #2ecc71);
+      border-radius: 2px;
+    }
+    .scroll-smooth {
+      scroll-behavior: smooth;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    // Default Configuration
+    const defaultConfig = {
+      site_title: 'อุทยานสวรรค์',
+      hero_tagline: 'สวรรค์บนดิน ณ นครสวรรค์',
+      contact_phone: '056-XXX-XXX',
+      primary_color: '#0d5c46',
+      secondary_color: '#2ecc71',
+      background_color: '#f0fdf4',
+      text_color: '#1f2937',
+      accent_color: '#ffffff',
+      font_family: 'Prompt',
+      font_size: 16
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          // Update site title
+          const siteTitle = config.site_title || defaultConfig.site_title;
+          document.getElementById('nav-title').textContent = siteTitle;
+          document.getElementById('hero-title').textContent = siteTitle;
+          document.getElementById('footer-title').textContent = siteTitle;
+
+          // Update tagline
+          const tagline = config.hero_tagline || defaultConfig.hero_tagline;
+          document.getElementById('hero-tagline').textContent = `✨ ${tagline} ✨`;
+
+          // Update contact phone
+          const phone = config.contact_phone || defaultConfig.contact_phone;
+          document.getElementById('contact-phone-display').textContent = phone;
+
+          // Update colors
+          const primaryColor = config.primary_color || defaultConfig.primary_color;
+          const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+          const bgColor = config.background_color || defaultConfig.background_color;
+          const textColor = config.text_color || defaultConfig.text_color;
+          const accentColor = config.accent_color || defaultConfig.accent_color;
+
+          document.documentElement.style.setProperty('--primary-color', primaryColor);
+          document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+
+          // Update gradient backgrounds
+          const gradientElements = document.querySelectorAll('.gradient-bg');
+          gradientElements.forEach(el => {
+            el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+          });
+
+          // Update body background
+          document.body.style.background = `linear-gradient(to bottom right, ${bgColor}, ${bgColor})`;
+
+          // Update text colors
+          document.querySelectorAll('.text-emerald-900, .text-emerald-800').forEach(el => {
+            el.style.color = textColor;
+          });
+
+          // Update fonts
+          const fontFamily = config.font_family || defaultConfig.font_family;
+          const fontSize = config.font_size || defaultConfig.font_size;
+          const baseFontStack = "'Sarabun', sans-serif";
+
+          document.body.style.fontFamily = `'${fontFamily}', ${baseFontStack}`;
+
+          // Scale fonts proportionally
+          document.querySelectorAll('h1').forEach(el => {
+            el.style.fontSize = `${fontSize * 2.5}px`;
+          });
+          document.querySelectorAll('h2').forEach(el => {
+            el.style.fontSize = `${fontSize * 2}px`;
+          });
+          document.querySelectorAll('h3').forEach(el => {
+            el.style.fontSize = `${fontSize * 1.25}px`;
+          });
+          document.querySelectorAll('p, span, a, button').forEach(el => {
+            if (!el.classList.contains('text-xs') && !el.classList.contains('text-sm')) {
+              el.style.fontSize = `${fontSize}px`;
+            }
+          });
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone]
+        ])
+      });
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Contact Form
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formSuccess.classList.remove('hidden');
+      contactForm.reset();
+      setTimeout(() => {
+        formSuccess.classList.add('hidden');
+      }, 3000);
+    });
+
+    // Chatbot
+    const chatToggle = document.getElementById('chat-toggle');
+    const chatWindow = document.getElementById('chat-window');
+    const chatIcon = document.getElementById('chat-icon');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+
+    let isChatOpen = false;
+
+    chatToggle.addEventListener('click', () => {
+      isChatOpen = !isChatOpen;
+      chatWindow.classList.toggle('hidden');
+      chatIcon.textContent = isChatOpen ? '✕' : '💬';
+    });
+
+    // Chat responses database
+    const chatResponses = {
+      'เวลาเปิด-ปิด': 'อุทยานสวรรค์เปิดให้บริการทุกวัน ⏰ ตั้งแต่ 04:30-22:00 น. ค่ะ แนะนำมาช่วงเช้าตรู่หรือช่วงเย็นจะเห็นวิวสวยมากค่ะ! 🌅',
+      'ค่าเข้าชม': 'ยินดีค่ะ! 🎉 อุทยานสวรรค์ไม่มีค่าเข้าชมค่ะ ฟรีตลอดทั้งปี! มีแค่ค่าบริการเสริม เช่น:\n• เช่าจักรยาน 20-30 บาท/ชม.\n• เช่าเรือคายัค 100 บาท/ชม.',
+      'กิจกรรมแนะนำ': 'กิจกรรมยอดนิยมที่อุทยานสวรรค์ 🎯\n\n🚴 ปั่นจักรยานรอบหนอง\n🚣 พายเรือคายัค\n🐟 ให้อาหารปลา\n🧘 โยคะริมน้ำ (เสาร์-อาทิตย์)\n🌅 ชมพระอาทิตย์ตก\n\nอยากทำกิจกรรมไหนเป็นพิเศษคะ?',
+      'การเดินทาง': '📍 วิธีมาอุทยานสวรรค์\n\n🚗 รถส่วนตัว: จากตัวเมืองนครสวรรค์ ใช้ถนนสวรรค์วิถี ไปทางทิศตะวันออกเฉียงใต้ ประมาณ 5 กม.\n\n🚌 รถสาธารณะ: รถสองแถวสายหนองสมบูรณ์ ขึ้นที่สถานีขนส่ง\n\n🚕 แท็กซี่/Grab: ประมาณ 80-120 บาท\n\n พิกัด GPS:m1',
+      'default': 'ขอบคุณที่สอบถามค่ะ 😊 หากต้องการข้อมูลเพิ่มเติม สามารถ:\n• โทร 095-5961607\n•หรือถามคำถามอื่นได้เลยค่ะ!'
+    };
+
+    function addMessage(text, isUser = false) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'chat-bubble flex gap-2' + (isUser ? ' flex-row-reverse' : '');
+      
+      const avatar = document.createElement('div');
+      avatar.className = `w-8 h-8 ${isUser ? 'bg-blue-500' : 'bg-emerald-500'} rounded-full flex items-center justify-center flex-shrink-0`;
+      avatar.innerHTML = `<span class="text-sm">${isUser ? '👤' : '🤖'}</span>`;
+
+      const bubble = document.createElement('div');
+      bubble.className = `${isUser ? 'bg-blue-500 text-white rounded-tr-none' : 'bg-white rounded-tl-none'} p-3 rounded-2xl shadow-md max-w-[80%]`;
+      bubble.innerHTML = `<p class="text-sm ${isUser ? '' : 'text-gray-700'}" style="white-space: pre-line;">${text}</p>`;
+
+      messageDiv.appendChild(avatar);
+      messageDiv.appendChild(bubble);
+      chatMessages.appendChild(messageDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getBotResponse(userMessage) {
+      const msg = userMessage.toLowerCase();
+      
+      if (msg.includes('เวลา') || msg.includes('เปิด') || msg.includes('ปิด') || msg.includes('กี่โมง')) {
+        return chatResponses['เวลาเปิด-ปิด'];
+      } else if (msg.includes('ค่า') || msg.includes('ราคา') || msg.includes('เท่าไหร่') || msg.includes('ฟรี') || msg.includes('เงิน')) {
+        return chatResponses['ค่าเข้าชม'];
+      } else if (msg.includes('กิจกรรม') || msg.includes('ทำอะไร') || msg.includes('เล่น') || msg.includes('แนะนำ')) {
+        return chatResponses['กิจกรรมแนะนำ'];
+      } else if (msg.includes('ทาง') || msg.includes('ไป') || msg.includes('อยู่ไหน') || msg.includes('พิกัด') || msg.includes('gps') || msg.includes('รถ')) {
+        return chatResponses['การเดินทาง'];
+      } else if (msg.includes('สวัสดี') || msg.includes('หวัดดี') || msg.includes('hello') || msg.includes('hi')) {
+        return 'สวัสดีค่ะ! 🌿 ยินดีต้อนรับสู่อุทยานสวรรค์ มีอะไรให้ช่วยไหมคะ?';
+      } else if (msg.includes('ขอบคุณ') || msg.includes('thanks')) {
+        return 'ยินดีค่ะ! 😊 หากมีคำถามเพิ่มเติม ถามได้เลยนะคะ หวังว่าจะได้พบกันที่อุทยานสวรรค์นะคะ! 🌿';
+      } else {
+        return chatResponses['default'];
+      }
+    }
+
+    function sendQuickReply(topic) {
+      addMessage(topic, true);
+      setTimeout(() => {
+        addMessage(chatResponses[topic]);
+      }, 500);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = chatInput.value.trim();
+      if (!message) return;
+
+      addMessage(message, true);
+      chatInput.value = '';
+
+      setTimeout(() => {
+        const response = getBotResponse(message);
+        addMessage(response);
+      }, 800);
+    });
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd31d9102ba893b',t:'MTc2ODI4ODY2My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
